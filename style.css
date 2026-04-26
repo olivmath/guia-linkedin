@@ -1,0 +1,328 @@
+:root {
+  --linkedin: #0A66C2;
+  --linkedin-dark: #004182;
+  --bg: #ffffff;
+  --bg-alt: #f3f6f9;
+  --text: #1d2226;
+  --text-muted: #56687a;
+  --border: #d8dee5;
+  --accent: #fff8e1;
+  --accent-border: #f1c40f;
+  --max: 760px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #161b22;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --accent: #2d2818;
+    --accent-border: #d4a017;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+header.site .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header.site .brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--linkedin);
+  text-decoration: none;
+}
+
+header.site nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+header.site nav a {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+
+header.site nav a:hover { background: var(--bg-alt); color: var(--text); }
+header.site nav a.active { background: var(--linkedin); color: #fff; }
+header.site nav a.gh { border: 1px solid var(--border); }
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+}
+
+aside.toc {
+  position: sticky;
+  top: 70px;
+  align-self: start;
+  padding: 24px 0;
+  font-size: 14px;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+
+aside.toc h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+aside.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: section;
+}
+
+aside.toc li {
+  counter-increment: section;
+  margin: 0;
+}
+
+aside.toc li a {
+  display: block;
+  padding: 6px 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: background 120ms;
+}
+
+aside.toc li a::before {
+  content: counter(section) ". ";
+  color: var(--linkedin);
+  font-weight: 600;
+}
+
+aside.toc li a:hover { background: var(--bg-alt); color: var(--text); }
+
+main {
+  padding: 32px 0 80px;
+  max-width: var(--max);
+}
+
+main .hero {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+}
+
+main h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+main .lede {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+main h2 {
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  margin: 56px 0 12px;
+  scroll-margin-top: 80px;
+}
+
+main h3 {
+  font-size: 18px;
+  margin: 28px 0 8px;
+  color: var(--text);
+}
+
+main p { margin: 0 0 16px; }
+
+main ul, main ol { padding-left: 22px; margin: 0 0 16px; }
+main li { margin: 6px 0; }
+main li strong { color: var(--text); }
+
+main a {
+  color: var(--linkedin);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.callout {
+  background: var(--accent);
+  border-left: 4px solid var(--accent-border);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+}
+
+.callout strong { color: var(--text); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--bg-alt);
+}
+
+.stat .num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--linkedin);
+  display: block;
+  line-height: 1.1;
+}
+
+.stat .label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: block;
+}
+
+.sources {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+  padding-top: 20px;
+}
+
+.sources h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+
+.sources ul { padding-left: 18px; }
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Landing */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+}
+
+.landing .logo {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.landing h1 {
+  font-size: 44px;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.landing p {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin: 0 0 40px;
+  max-width: 500px;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.lang-card {
+  display: block;
+  padding: 32px 24px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  transition: all 180ms;
+}
+
+.lang-card:hover {
+  border-color: var(--linkedin);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 102, 194, 0.12);
+}
+
+.lang-card .flag { font-size: 40px; display: block; margin-bottom: 8px; }
+.lang-card .name { font-weight: 700; font-size: 18px; display: block; }
+.lang-card .sub { font-size: 13px; color: var(--text-muted); }
+
+.landing .meta {
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.landing .meta a { color: var(--linkedin); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  aside.toc { display: none; }
+  main h1 { font-size: 32px; }
+  .landing h1 { font-size: 32px; }
+}
